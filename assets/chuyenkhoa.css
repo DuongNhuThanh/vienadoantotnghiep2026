@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.container .title {
+    text-align: center;
+}
+
+.container .grid_container {
+    margin-top: 50px;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.khoa_item {
+    padding: 12px;
+    text-align: center;
+}
+
+.khoa_item img {
+    padding-bottom: 20px;
+    height: 100px;
+}
+
+.khoa_item p {
+    font-weight: 550;
+}
+
+.khoa_item {
+    transition: 0.3s ease;
+}
+
+.khoa_item:hover {
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+    color: #2196F3;
+    cursor: pointer;
+}
+
+.khoa_item .booking-now {
+    border-top: solid 1px #ccc;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    color: #2196F3;
+}
+
+.khoa_item .booking-now:hover {
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.khoa_item a {
+    color: #2196F3;
+    text-decoration: none;
+}

@@ -5,9 +5,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Import controller
-require_once '/xampp/htdocs/Vien_A/admin/controler/BacsiController.php';
-// require_once '/xampp/htdocs/Vien_A/admin/controler/ChuyenkhoaController.php';
-
+require_once __DIR__ . '/../../app/controllers/admin/BacsiController.php';
 
 // Lấy dữ liệu POST
 $machuyenkhoa = $_POST['machuyenkhoa'] ?? null;

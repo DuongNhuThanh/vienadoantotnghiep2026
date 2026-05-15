@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.container .title {
+    text-align: center;
+}
+
+.container .grid_container_dv {
+    margin-top: 50px;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.box-dv {
+    padding: 16px;
+    max-width: 375px;
+    text-align: center;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.box-dv:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.box-dv .ten-dv {
+    font-weight: 550;
+    padding: 12px 0;
+    font-size: 20px;
+}
+
+.box-dv .ten-dv:hover {
+    color: #2196F3;
+    cursor: pointer;
+}
+
+.box-dv .mota {
+    font-weight: 550;
+    opacity: 0.5;
+    font-size: 16px;
+}
+
+.box-dv .chiphi {
+    font-weight: 550;
+    padding-bottom: 12px;
+    font-size: 18px;
+}
+
+.box-dv .chuyenkhoa-dv {
+    font-weight: 550;
+    padding-bottom: 12px;
+    font-size: 18px;
+}
+
+.box-dv .booking-now {
+    border-top: solid 1px #ccc;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    color: #2196F3;
+}
+
+.box-dv .booking-now:hover {
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.box-dv a {
+    color: #2196F3;
+    text-decoration: none;
+}

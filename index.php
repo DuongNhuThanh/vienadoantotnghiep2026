@@ -1,5 +1,6 @@
 <?php
-require_once '\xampp\htdocs\Vien_A\admin\controler\BacsiController.php';
+session_start();
+require_once __DIR__ . '/app/controllers/admin/BacsiController.php';
 $bacsi = new BacsiController();
 $kqBS = $bacsi->DSBSUSER();
 if ($kqBS) {
@@ -8,7 +9,7 @@ if ($kqBS) {
     }
 }
 
-require_once '\xampp\htdocs\Vien_A\admin\controler\ChuyenkhoaController.php';
+require_once __DIR__ . '/app/controllers/admin/ChuyenkhoaController.php';
 $chuyenkhoa = new ChuyenkhoaController();
 $kqCK = $chuyenkhoa->DSCKUSER();
 if ($kqCK) {
@@ -17,7 +18,7 @@ if ($kqCK) {
     }
 }
 
-require_once '\xampp\htdocs\Vien_A\admin\controler\DichvuController.php';
+require_once __DIR__ . '/app/controllers/admin/DichvuController.php';
 $dichvu = new DichvuController();
 $kqDV = $dichvu->DSDVUSER();
 if ($kqDV) {
@@ -28,15 +29,20 @@ if ($kqDV) {
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Đặt lịch khám bệnh viện A Thái Nguyên</title>
-    <link rel="stylesheet" href="./asset/main_a.css">
-    <link rel="stylesheet" href="./asset/icon/themify-icons-font/themify-icons/themify-icons.css">
-    <link rel="stylesheet" href="./asset/javascript/main-js.js">
+    <title>Đặt lịch khám bệnh viện A Thái Nguyên</title>
+    <meta name="description" content="Hệ thống đặt lịch khám bệnh trực tuyến Bệnh viện A Thái Nguyên. Đặt khám nhanh chóng, tiện lợi.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Library cho hiệu ứng scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/main.css">
+    <link rel="stylesheet" href="./assets/chatbot.css">
+    <link rel="stylesheet" href="./assets/icon/themify-icons-font/themify-icons/themify-icons.css">
 </head>
 
 <body>
@@ -57,7 +63,7 @@ if ($kqDV) {
                 </div>
             </div>
             <div class="header-mid">
-                <div class="logo"><a href=""><img src="./asset/img/logo.png" alt=""></a></div>
+                <div class="logo"><a href=""><img src="./assets/img/logo.png" alt="Logo Bệnh viện A"></a></div>
 
                 <div class="nav">
                     <li>
@@ -66,15 +72,15 @@ if ($kqDV) {
                     </li>
                     <li>
                         <i class="ti-user"></i>
-                        <a href="#" onclick="location.replace('./customer/view/bacsi.php')">Bác sĩ</a>
+                        <a href="#" onclick="location.replace('./views/customer/bacsi.php')">Bác sĩ</a>
                     </li>
                     <li>
                         <i class="ti-bookmark-alt"></i>
-                        <a href="#" onclick="location.replace('./customer/view/chuyenkhoa.php')">Chuyên khoa </a>
+                        <a href="#" onclick="location.replace('./views/customer/chuyenkhoa.php')">Chuyên khoa </a>
                     </li>
                     <li>
                         <i class="ti-archive"></i>
-                        <a href="#" onclick="location.replace('./customer/view/dichvu.php')">Dịch vụ</a>
+                        <a href="#" onclick="location.replace('./views/customer/dichvu.php')">Dịch vụ</a>
                     </li>
                     <li>
                         <i class="ti-list"></i>
@@ -82,102 +88,135 @@ if ($kqDV) {
                             Khác
                         </a>
                         <ul class="subnav">
-                            <li id="login">
-                                <i class="ti-user"></i>
-                                <a href="#" onclick="location.replace('login.php')">Đăng nhập</a>
-                            </li>
-                            <li id="register">
-                                <i class="ti-user"></i>
-                                <ahref="#" onclick="location.replace('register.php')">Đăng kí</ahref=>
-                            </li>
+                            <?php
+                            if (isset($_SESSION['username']) && $_SESSION['username'] != "" && isset($_SESSION['role']) && $_SESSION['role'] == 1) {
+                                echo '<li><a href="./views/customer/profile.php"> Xem tài khoản</a></li>';
+                                echo '<li><a href="./views/customer/profile.php"> Phiếu khám</a></li>';
+                                echo '<li><a href="logout.php" onclick="return confirmLogout()"> Đăng xuất</a></li>';
+                            } else {
+                            ?>
+                                <li id="login">
+                                    <i class="ti-user"></i>
+                                    <a href="#" onclick="location.replace('login.php')">Đăng nhập</a>
+                                </li>
+                                <li id="register">
+                                    <i class="ti-user"></i>
+                                    <a href="#" onclick="location.replace('register.php')">Đăng kí</a>
+                                </li>
+                            <?php } ?>
+
+
                         </ul>
                     </li>
                 </div>
             </div>
         </div>
-        <div class="slider-body">
+        <div class="slider-body" data-aos="fade-up">
             <div class="slider">
                 <div class="image">
                     <div class="slider">
-                        <img id="slide" src="./asset/img/img1.png" alt="Slide image" />
+                        <img id="slide" src="./assets/img/img1.png" alt="Slide image" />
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="doctor-container">
+        <div class="doctor-container" data-aos="fade-up" data-aos-delay="100">
             <div class="container-doc">
                 <?php
                 $i = 0;
-                foreach ($rowBS as $bs) {
-                    if ($i >= 6) break; // Dừng vòng lặp sau khi đã hiển thị 6 bác sĩ
+                if (isset($rowBS)) {
+                    foreach ($rowBS as $bs) {
+                        if ($i >= 8) break; // Dừng vòng lặp sau khi đã hiển thị 6 bác sĩ
 
-                    if ($bs['machuyenkhoa']) {
-                        $maCKBS = $bs['machuyenkhoa'];
-                        $kqCKBS = $chuyenkhoa->TenCK($maCKBS);
-                        $TenCKBS = mysqli_fetch_assoc($kqCKBS);
-                    }
+                        if ($bs['machuyenkhoa']) {
+                            $maCKBS = $bs['machuyenkhoa'];
+                            $kqCKBS = $chuyenkhoa->TenCK($maCKBS);
+                            $TenCKBS = mysqli_fetch_assoc($kqCKBS);
+                        }
                 ?>
-                    <div class="box-doctor"
-                        data-bacsi="<?php echo htmlspecialchars($bs['tenbacsi']); ?>"
-                        data-mack="<?php echo htmlspecialchars($bs['machuyenkhoa']); ?>">
+                        <div class="box-doctor"
+                            data-bacsi="<?php echo htmlspecialchars($bs['tenbacsi']); ?>"
+                            data-mack="<?php echo htmlspecialchars($bs['machuyenkhoa']); ?>">
 
-                        <div class="img-doc">
-                            <?php
-                            if (!empty($bs['avartar'])) {
-                                $image_data = base64_encode($bs['avartar']);
-                                echo '<img src="data:image/jpeg;base64,' . htmlspecialchars($image_data) . '" alt="Ảnh bác sĩ">';
-                            } else {
-                                echo '<p>Ảnh không tồn tại.</p>';
-                            }
-                            ?>
-                        </div>
+                            <div class="img-doc">
+                                <?php
+                                if (!empty($bs['avartar'])) {
+                                    $image_data = base64_encode($bs['avartar']);
+                                    echo '<img src="data:image/jpeg;base64,' . htmlspecialchars($image_data) . '" alt="Ảnh bác sĩ">';
+                                } else {
+                                    echo '<p>Ảnh không tồn tại.</p>';
+                                }
+                                ?>
+                            </div>
 
-                        <div class="name-doc">
-                            <?php echo htmlspecialchars($bs['tenbacsi']); ?>
-                        </div>
+                            <div class="name-doc">
+                                <?php echo htmlspecialchars($bs['tenbacsi']); ?>
+                            </div>
 
-                        <div class="chyenkhoa-doc">
-                            <?php echo htmlspecialchars($TenCKBS['tenchuyenkhoa']); ?>
-                        </div>
+                            <div class="chyenkhoa-doc">
+                                <?php echo htmlspecialchars($TenCKBS['tenchuyenkhoa'] ?? ''); ?>
+                            </div>
 
-                        <div class="booking-now">
-                            <h4>Đặt lịch ngay</h4>
-                            <div class="ti-arrow-right"></div>
+                            <div class="booking-now">
+                                <h4>Đặt lịch ngay</h4>
+                                <div class="ti-arrow-right"></div>
+                            </div>
                         </div>
-                    </div>
                 <?php
-                    $i++; // Tăng biến đếm sau mỗi lần hiển thị
+                        $i++; // Tăng biến đếm sau mỗi lần hiển thị
+                    }
                 }
                 ?>
             </div>
 
-            <div><a href="./customer/view/bacsi.php">Xem thêm</a></div>
+            <div><a href="./views/customer/bacsi.php">Xem thêm</a></div>
         </div>
 
-        <div class="container-form-infor">
+        <div class="container-form-infor" id="booking" data-aos="fade-up" data-aos-delay="200">
             <div class="row-body">
                 <div class="col-75">
                     <div class="text-justify">
                         <h2 class="upper-case">Đặt lịch khám</h2>
                     </div>
-                    <form action="./admin/view/phieukham/them.php" id="form-dk" method="POST">
-                        <div class="time">
-                            <label for="">Khung giờ <small>*</small></label>
-                            <select name="khunggio" id="">
-                                <option value="14:00">14:00 </option>
-                                <option value="09:00">09:00 </option>
-                                <option value="13:00">13:00 </option>
-                                <option value="15:00">15:00 </option>
-                            </select>
-                        </div>
+                    <?php
+                    $role = isset($_SESSION['role']) ? $_SESSION['role'] : null;
+                    $user_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
+                    ?>
+                    <script>
+                        const userRole = <?php echo json_encode($role); ?>;
+                    </script>
+                    <form action="./views/admin/phieukham/them.php" id="form-dk" method="POST">
+                        <input type="hidden" name="user_id" value="<?php echo $user_id; ?>">
                         <div class="row">
+                            <div class="col-row-32">
+                                <div class="form-group">
+                                    <label for="">Ngày khám <small>*</small></label>
+                                    <input type="date" name="ngaykham" min="<?php echo date('Y-m-d'); ?>" required>
+                                </div>
+                            </div>
+                            <div class="col-row-32">
+                                <div class="form-group">
+                                    <label for="">Khung giờ <small>*</small></label>
+                                    <select name="khunggio" id="">
+                                        <option value="09:00">09:00</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="16:00">16:00</option>
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Họ và tên <small>*</small></label>
                                     <input type="text" name="hoten" placeholder="Họ và tên" required>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Email <small>*</small></label>
@@ -190,21 +229,21 @@ if ($kqDV) {
                                     <input type="text" name="sdt" placeholder="Số điện thoại" required>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Chuyên khoa</label>
                                     <select name="chuyenkhoa" id="chuyenkhoa">
                                         <option value="">Chọn chuyên khoa</option>
-                                        <?php foreach ($rowCK as $ck) { ?>
+                                        <?php if (isset($rowCK)) { foreach ($rowCK as $ck) { ?>
                                             <option value="<?php echo $ck['machuyenkhoa']; ?>">
                                                 <?php echo $ck['tenchuyenkhoa']; ?>
                                             </option>
-                                        <?php } ?>
+                                        <?php } } ?>
                                     </select>
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Bác sĩ</label>
@@ -221,16 +260,16 @@ if ($kqDV) {
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="description">
-                            <div class="form-group">
-                                <label for="">Triệu chứng</label>
-                                <input type="text" name="mota" placeholder="Triệu chứng" required>
+                            <div class="col-row-32">
+                                <div class="form-group">
+                                    <label for="">Triệu chứng</label>
+                                    <input type="text" name="mota" placeholder="Mô tả triệu chứng" required>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="form-group-center center">
-                                <button type="button" onclick="showConfirm()">
+                                <button id="btn_booking" type="button" onclick="showConfirm()">
                                     <i class="ti-check-box"></i>
                                     Gửi thông tin đặt lịch
                                 </button>
@@ -254,42 +293,45 @@ if ($kqDV) {
                 </div>
                 <script>
                     function showConfirm() {
-                        const form = document.getElementById('form-dk');
-                        const data = {
-                            hoten: form.hoten.value.trim(),
-                            email: form.email.value.trim(),
-                            sdt: form.sdt.value.trim(),
-                            khunggio: form.khunggio.value.trim(),
-                            chuyenkhoa: form.chuyenkhoa.selectedIndex > -1 ? form.chuyenkhoa.options[form.chuyenkhoa.selectedIndex].text : '',
-                            bacsi: form.bacsi.selectedIndex > -1 ? form.bacsi.options[form.bacsi.selectedIndex].text : '',
-                            //để -1 để loại bỏ trường hợp nhấn đặt lịch thì nhảy thông tin thẳng form thì 
-                            // 0 sự thay đổi khác -1 sự thay đổi sẽ thỏa mãn điều kiện bên dưới !data.chuyenkhoa
-                            //nhấn đặt lịch ngay sẽ lấy tự động đc chuyên khoa và bác sĩ nên sẽ là 0 lần thay đổi vậy nên mới cần đặt 2 cái về -1 để 0 lần thay đổi >-1 thỏa mãn điều kiện
-                            dichvu: form.dichvu.selectedIndex > 0 ? form.dichvu.options[form.dichvu.selectedIndex].text : '',
-                            mota: form.mota.value.trim()
-                            //trường hợp khi không nhấn đặt lịch ngay mà chọn thủ công thì khi chọn thì bắt buộc chọn chuyên khoa thì mới chọn đc bác sĩ và dịch vụ
-                            //-> khi chọn chuyên khoa thì -1+1 = 0 -1 và lúc đó bác sĩ và chuyên khoa cũng phải chọn để theo chuyên khoa thì -1 bác sĩ +1 = 0>-1 thỏa mãn 
-                            // tương tự dịch vụ
-                        };
+                        if (userRole === "1" || userRole === 1) {
+                            const form = document.getElementById('form-dk');
+                            const data = {
+                                ngaykham: form.ngaykham.value.trim(),
+                                hoten: form.hoten.value.trim(),
+                                email: form.email.value.trim(),
+                                sdt: form.sdt.value.trim(),
+                                khunggio: form.khunggio.value.trim(),
+                                chuyenkhoa: form.chuyenkhoa.selectedIndex > -1 ? form.chuyenkhoa.options[form.chuyenkhoa.selectedIndex].text : '',
+                                bacsi: form.bacsi.selectedIndex > -1 ? form.bacsi.options[form.bacsi.selectedIndex].text : '',
+                                dichvu: form.dichvu.selectedIndex > 0 ? form.dichvu.options[form.dichvu.selectedIndex].text : '',
+                                mota: form.mota.value.trim()
+                            };
 
-                        // Kiểm tra tất cả các trường bắt buộc
-                        if (!data.hoten || !data.email || !data.sdt || !data.khunggio || !data.chuyenkhoa || !data.bacsi || !data.dichvu || !data.mota) {
-                            alert("Vui lòng điền đầy đủ tất cả các trường trước khi xác nhận!");
-                            return;
+                            // Kiểm tra tất cả các trường bắt buộc
+                            if (!data.ngaykham || !data.hoten || !data.email || !data.sdt || !data.khunggio || !data.chuyenkhoa || !data.bacsi || !data.dichvu || !data.mota) {
+                                alert("Vui lòng điền đầy đủ tất cả các trường trước khi xác nhận!");
+                                return;
+                            }
+
+                            // Hiển thị popup xác nhận
+                            const preview = `
+                                    <p><strong>Ngày khám:</strong> ${data.ngaykham}</p>
+                                    <p><strong>Khung giờ:</strong> ${data.khunggio}</p>
+                                    <p><strong>Họ tên:</strong> ${data.hoten}</p>
+                                    <p><strong>Email:</strong> ${data.email}</p>
+                                    <p><strong>SĐT:</strong> ${data.sdt}</p>
+                                    <p><strong>Chuyên khoa:</strong> ${data.chuyenkhoa}</p>
+                                    <p><strong>Bác sĩ:</strong> ${data.bacsi}</p>
+                                    <p><strong>Dịch vụ:</strong> ${data.dichvu}</p>
+                                    <p><strong>Triệu chứng:</strong> ${data.mota}</p>
+                                `;
+                            document.getElementById('infoPreview').innerHTML = preview;
+                            document.getElementById('confirmBox').style.display = 'flex';
+
+                        } else {
+                            alert("Bạn cần đăng ký và đăng nhập để đặt lịch khám.");
+                            window.location.href = "register.php";
                         }
-
-                        const preview = `
-                        <p><strong>Họ tên:</strong> ${data.hoten}</p>
-                        <p><strong>Email:</strong> ${data.email}</p>
-                        <p><strong>SĐT:</strong> ${data.sdt}</p>
-                        <p><strong>Khung giờ:</strong> ${data.khunggio}</p>
-                        <p><strong>Chuyên khoa:</strong> ${data.chuyenkhoa}</p>
-                        <p><strong>Bác sĩ:</strong> ${data.bacsi}</p>
-                        <p><strong>Dịch vụ:</strong> ${data.dichvu}</p>
-                        <p><strong>Triệu chứng:</strong> ${data.mota}</p>
-                        `;
-                        document.getElementById('infoPreview').innerHTML = preview;
-                        document.getElementById('confirmBox').style.display = 'flex';
                     }
 
                     function closeConfirm() {
@@ -297,31 +339,8 @@ if ($kqDV) {
                     }
 
                     function submitForm() {
-                        const form = document.getElementById('form-dk');
-                        const data = {
-                            hoten: form.hoten.value.trim(),
-                            email: form.email.value.trim(),
-                            sdt: form.sdt.value.trim(),
-                            khunggio: form.khunggio.value.trim(),
-                            chuyenkhoa: form.chuyenkhoa.selectedIndex > 0 ? form.chuyenkhoa.options[form.chuyenkhoa.selectedIndex].text : '',
-                            bacsi: form.bacsi.selectedIndex > 0 ? form.bacsi.options[form.bacsi.selectedIndex].text : '',
-                            dichvu: form.dichvu.selectedIndex > 0 ? form.dichvu.options[form.dichvu.selectedIndex].text : '',
-                            mota: form.mota.value.trim()
-                        };
-
-                        const display = `
-                        <p><strong>Họ tên:</strong> ${data.hoten}</p>
-                        <p><strong>Email:</strong> ${data.email}</p>
-                        <p><strong>SĐT:</strong> ${data.sdt}</p>
-                        <p><strong>Khung giờ:</strong> ${data.khunggio}</p>
-                        <p><strong>Chuyên khoa:</strong> ${data.chuyenkhoa}</p>
-                        <p><strong>Bác sĩ:</strong> ${data.bacsi}</p>
-                        <p><strong>Dịch vụ:</strong> ${data.dichvu}</p>
-                        <p><strong>Triệu chứng:</strong> ${data.mota}</p>
-                        `;
-                        document.getElementById('displayContent').innerHTML = display;
                         document.getElementById('confirmBox').style.display = 'none';
-                        form.submit();
+                        document.getElementById('form-dk').submit();
                     }
                 </script>
 
@@ -334,7 +353,7 @@ if ($kqDV) {
                         <h3><i class="ti-receipt"></i>Tin bài mới</h3>
 
                         <div class="form-new">
-                            <img src="./asset/img/new-1.jpeg" alt="">
+                            <img src="./assets/img/new-1.jpeg" alt="">
                             <a class="font-weight" href="#">
                                 Lãnh đạo tỉnh thăm, động viên và chúc Tết tại Bệnh viện
                                 <br>
@@ -342,7 +361,7 @@ if ($kqDV) {
                             </a>
                         </div>
                         <div class="form-new">
-                            <img src="./asset/img/new-2.jpeg" alt="">
+                            <img src="./assets/img/new-2.jpeg" alt="">
                             <a class="font-weight" href="#">
                                 Bệnh viện A tổ chức Hội nghị Tổng kết công tác bệnh viện năm 2023
                                 <br>
@@ -350,7 +369,7 @@ if ($kqDV) {
                             </a>
                         </div>
                         <div class="form-new">
-                            <img src="./asset/img/new-3.png" alt="">
+                            <img src="./assets/img/new-3.png" alt="">
                             <a class="font-weight" href="#">
                                 Báo cáo tự kiểm tra, đánh giá chất lượng Bệnh viện năm 2023
                                 <br>
@@ -362,16 +381,18 @@ if ($kqDV) {
                 </div>
             </div>
         </div>
-        <div class="feed-back center" style="margin: 150px 0;">
-            <div>
-                <h1>Feed-back</h1>
+        <div class="feed-back center" data-aos="zoom-in" data-aos-delay="300" style="margin: 80px 0;">
+            <div class="box-feedback-cta">
+                <h1 style="color: #2196F3; margin-bottom: 20px;">Bạn đã trải nghiệm dịch vụ?</h1>
+                <p style="margin-bottom: 30px; color: #555;">Hãy cho chúng tôi biết cảm nhận của bạn để Bệnh viện A phục vụ tốt hơn.</p>
+                <a href="./views/customer/feedback.php" class="btn-feedback-link"><i class="ti-pencil-alt"></i> Gửi Đánh Giá Ngay</a>
             </div>
         </div>
-        <div id="foot" class="footer">
+        <div id="foot" class="footer" data-aos="fade-up">
             <div class="row-footer text-while">
                 <div class="col-30 ">
                     <div class="infor">
-                        <img src="./asset/img/logo-bottom.png" alt="">
+                        <img src="./assets/img/logo-bottom.png" alt="">
                         <p>Đường Quang Trung, Phường Thịnh Đán, TP Thái Nguyên, Thái Nguyên.</p>
                         <ul class="contact-footer">
                             <li class="chird-botton">
@@ -415,7 +436,7 @@ if ($kqDV) {
                     </ul>
                     <div id="map">
                         <a href="https://maps.app.goo.gl/Qomwtw9s64jRYvAz7">
-                            <img src="./asset/img/map.jpg" alt="">
+                            <img src="./assets/img/map.jpg" alt="">
                         </a>
                     </div>
                 </div>
@@ -426,9 +447,23 @@ if ($kqDV) {
             </div>
         </div>
     </div>
-    <script src="./asset/javascript/main_js.js"></script>
+    <script src="./assets/javascript/main_js.js?v=<?php echo time(); ?>"></script>
+    <script src="./assets/javascript/chatbot.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Khởi tạo AOS
+        AOS.init({
+            duration: 800, // Thời gian chạy animation
+            once: true,    // Chỉ chạy animation 1 lần khi cuộn xuống
+            offset: 100    // Khoảng cách cuộn trước khi kích hoạt
+        });
 
-
+        function confirmLogout() {
+            if (confirm("Bạn có chắc chắn muốn đăng xuất không?")) {
+                window.location.href = "logout.php";
+            }
+        }
+    </script>
 </body>
 
 </html>

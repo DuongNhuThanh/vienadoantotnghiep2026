@@ -1,7 +1,6 @@
 <?php
-require_once '/xampp/htdocs/Vien_A/admin/controler/BacsiController.php';
-require_once '/xampp/htdocs/Vien_A/admin/controler/DichvuController.php';
-
+require_once __DIR__ . '/../../app/controllers/admin/BacsiController.php';
+require_once __DIR__ . '/../../app/controllers/admin/DichvuController.php';
 $machuyenkhoa = $_POST['machuyenkhoa'];
 
 $bacsiCtrl = new BacsiController();

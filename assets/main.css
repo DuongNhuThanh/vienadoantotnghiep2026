@@ -221,7 +221,8 @@ body {
 .box-doctor {
     background: var(--white);
     padding: 20px 24px;
-    max-width: 260px;
+    text-align: center;
+    /* max-width: 260px; */
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     transition: var(--transition);
@@ -764,6 +765,10 @@ body {
         gap: 15px;
     }
 
+    .header-mid .nav {
+        padding-right: 0 !important;
+    }
+
     .col-75,
     .col-25 {
         width: 100%;
@@ -796,66 +801,561 @@ body {
     }
 }
 
-/* Mobile (under 768px) */
+/* ==========================================================================
+   PREMIUM MOBILE RESPONSIVE OVERHAUL (AOS, Touch-friendly, Zero-latency)
+   ========================================================================== */
+
+/* Mobile Menu Toggle Button default state */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 8px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.menu-toggle:hover {
+    color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* Mobile viewport styles (under 768px) */
 @media screen and (max-width: 767px) {
+
+    /* Hide top bar to save vertical space on mobile */
     .header-top {
-        flex-direction: column;
+        display: none !important;
+    }
+
+    /* Compact Header Navigation */
+    .header-mid {
+        position: sticky;
+        top: 0;
         height: auto;
-        padding: 10px 0;
-        gap: 10px;
+        padding: 12px 20px;
+        display: flex !important;
+        flex-direction: row !important;
+        /* Force side-by-side same line layout on mobile */
+        justify-content: space-between !important;
+        align-items: center !important;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 999;
     }
 
-    .header-top .chirld {
-        padding: 0 15px;
+    .header-mid .logo {
+        position: static;
+        transform: none;
+        display: flex;
+        align-items: center;
     }
 
+    .header-mid .logo img {
+        height: 45px;
+    }
+
+    .menu-toggle {
+        display: block;
+        /* Show hamburger menu toggle */
+        order: 1;
+        margin-right: 0;
+        margin-left: auto;
+        padding-right: 0;
+    }
+
+    /* Collapsed Nav Container */
     .nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
+        display: none;
+        /* Collapsed by default */
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid #f0f0f0;
+        border-bottom: 3px solid var(--primary-color);
+        padding: 10px 0;
+        gap: 0;
+        z-index: 9999;
         margin: 0;
     }
 
+    /* Expand when hover/focus or active class is toggled */
+    .nav.active,
+    .header-mid:hover .nav,
+    .header-mid:focus-within .nav {
+        display: flex !important;
+    }
+
     .nav li {
-        padding: 5px 10px;
-        font-size: 14px;
+        width: 100%;
+        padding: 12px 25px;
+        border-bottom: 1px solid #f5f5f5;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav li:last-child {
+        border-bottom: none;
+    }
+
+    .nav li a {
+        font-size: 13px;
+        font-weight: 600;
+        width: 100%;
+        color: var(--text-main);
+    }
+
+    .nav li i {
+        font-size: 18px;
+        color: var(--secondary-color);
+        width: 24px;
+        text-align: center;
+    }
+
+    /* Mobile In-Place Subnav dropdown */
+    .nav .subnav {
+        position: static;
+        display: block;
+        opacity: 1;
+        transform: none;
+        box-shadow: none;
+        background: #f8fafc;
+        padding: 5px 0 5px 35px;
+        width: 100%;
+        border-radius: 0;
+        margin-top: 5px;
+        border-left: 3px solid var(--secondary-color);
+    }
+
+    .nav .subnav li {
+        padding: 8px 15px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .nav .subnav li:last-child {
+        border-bottom: none;
+    }
+
+    /* Clean scaled slider */
+    .slider-body {
+        margin: 15px 10px;
+        border-radius: 12px;
     }
 
     .slider-body img {
-        height: 200px;
+        height: 180px;
+        border-radius: 12px;
     }
 
-    .slider-body {
-        margin: 10px;
+    /* Doctor carousel layout for premium mobile experience */
+    .container-doc {
+        display: flex !important;
+        gap: 15px !important;
+        padding: 10px !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .container-doc::-webkit-scrollbar {
+        display: none;
+        /* Hide standard scrollbar for native touch gesture */
     }
 
     .box-doctor {
-        width: 100%;
-        max-width: 320px;
+        flex: 0 0 230px !important;
+        padding: 15px 20px !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+        margin-bottom: 10px;
     }
 
+    .box-doctor .img-doc img {
+        width: 90px !important;
+        height: 90px !important;
+        border: 3px solid var(--bg-light) !important;
+    }
+
+    .box-doctor .name-doc {
+        font-size: 15.5px !important;
+        margin: 10px 0 4px !important;
+        font-weight: 700 !important;
+    }
+
+    .box-doctor .chyenkhoa-doc {
+        font-size: 11.5px !important;
+        padding: 3px 10px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .box-doctor .booking-now {
+        font-size: 13.5px !important;
+        padding-top: 10px !important;
+    }
+
+    /* Mobile Booking Form (No broken form, touch friendly) */
     .container-form-infor {
-        margin: 15px;
-        padding: 20px 0;
+        margin: 15px 10px !important;
+        padding: 24px 16px !important;
+        border-radius: 16px !important;
     }
 
-    .row-footer {
-        padding: 20px;
-        flex-direction: column;
-        gap: 20px;
+    .row-body {
+        padding: 0 !important;
+        flex-direction: column !important;
     }
 
+    .col-75,
+    .col-25 {
+        width: 100% !important;
+    }
+
+    .col-25 {
+        margin-top: 30px;
+    }
+
+    .row {
+        flex-direction: column !important;
+        gap: 0 !important;
+    }
+
+    .col-row-32,
     .col-30 {
-        width: 100%;
-        margin-left: 0 !important;
+        width: 100% !important;
+        margin-bottom: 15px !important;
     }
 
+    .col-75 h2 {
+        font-size: 22px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .form-group {
+        margin-bottom: 15px !important;
+    }
+
+    .form-group label {
+        font-size: 13px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 10px 14px !important;
+        font-size: 14.5px !important;
+        height: 45px !important;
+    }
+
+    .form-group-center {
+        margin-top: 10px !important;
+    }
+
+    .form-group-center button {
+        width: 100% !important;
+        padding: 12px 30px !important;
+        font-size: 15px !important;
+        border-radius: 25px !important;
+    }
+
+    /* Feedback CTA & Footer overhaul */
     .box-feedback-cta {
-        padding: 30px 15px;
-        margin: 0 15px;
+        padding: 30px 20px !important;
+        margin: 15px 10px !important;
+        border-radius: 16px !important;
     }
 
     .box-feedback-cta h1 {
-        font-size: 20px;
+        font-size: 20px !important;
+    }
+
+    .btn-feedback-link {
+        width: 100% !important;
+        padding: 12px !important;
+        font-size: 15px !important;
+    }
+
+    .row-footer {
+        padding: 35px 20px !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .col-30 {
+        width: 100% !important;
+    }
+
+    .infor img {
+        max-width: 140px !important;
+    }
+
+    #map img {
+        width: 100% !important;
+    }
+
+    /* Collapsible Footer on Mobile (3 main lines: Menu, Liên kết, Đối tác) */
+    .row-footer .box-list {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 15px !important;
+        margin-bottom: 5px !important;
+        text-align: left !important;
+        cursor: pointer;
+        width: 100% !important;
+        transition: var(--transition);
+    }
+
+    .row-footer .box-list:last-child {
+        border-bottom: none;
+    }
+
+    .row-footer .box-list .title {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px !important;
+        color: var(--white) !important;
+    }
+
+    /* Elegant caret arrow using Themify font icon */
+    .row-footer .box-list .title::after {
+        content: '\e64b';
+        /* ti-angle-down arrow icon */
+        font-family: 'themify' !important;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        transition: transform 0.3s ease;
+    }
+
+    /* Hide sub-items by default on mobile (links list only) */
+    .row-footer .box-list .list {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-top: 0;
+    }
+
+    /* Expand when active, hover or focus */
+    .row-footer .box-list:hover .list,
+    .row-footer .box-list:focus-within .list,
+    .row-footer .box-list:active .list {
+        max-height: 500px;
+        /* Allow smooth sliding transition */
+        opacity: 1;
+        visibility: visible;
+        padding-top: 15px;
+    }
+
+    .row-footer .box-list:hover .title::after,
+    .row-footer .box-list:focus-within .title::after,
+    .row-footer .box-list:active .title::after {
+        transform: rotate(180deg);
+        color: var(--primary-color);
+    }
+
+    /* Google Map always visible on mobile in Partners section */
+    .row-footer #map {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        max-height: none !important;
+        overflow: hidden !important;
+        margin-top: 15px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Specialty Grid & Services list mobile fitting */
+    .grid_container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        padding: 10px !important;
+        margin-top: 25px !important;
+    }
+
+    .khoa_item {
+        padding: 10px !important;
+        border: 1px solid #f0f0f0;
+        border-radius: 12px;
+        background: var(--white);
+    }
+
+    .khoa_item img {
+        height: 70px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .khoa_item p {
+        font-size: 13.5px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .khoa_item .booking-now {
+        margin-top: 8px !important;
+        padding-top: 8px !important;
+        font-size: 12.5px !important;
+    }
+
+    .grid_container_dv {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        padding: 10px !important;
+        margin-top: 25px !important;
+    }
+
+    .box-dv {
+        max-width: 100% !important;
+        padding: 15px !important;
+        border: 1px solid #edf2f7;
+        background: var(--white);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .box-dv .ten-dv {
+        font-size: 17px !important;
+        padding: 8px 0 !important;
+    }
+
+    .box-dv .mota {
+        font-size: 13.5px !important;
+    }
+
+    .box-dv .chiphi,
+    .box-dv .chuyenkhoa-dv {
+        font-size: 15px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .box-dv .booking-now {
+        margin-top: 10px !important;
+        padding-top: 8px !important;
+    }
+
+    .grid_container_doc {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        padding: 10px !important;
+        margin-top: 25px !important;
+    }
+
+    /* Doctor list in views/customer/bacsi.php */
+    .grid_container_doc .box-doctor {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .grid_container_doc .box-doctor .img-doc img {
+        width: 110px !important;
+        height: 110px !important;
+    }
+
+    .grid_container_doc .box-doctor .chucvi-doc {
+        font-size: 16px !important;
+    }
+
+    /* Doctor selection button in views/customer/bacsi.php */
+    .container .button-select-ck {
+        margin-left: 20px !important;
+        margin-top: 15px !important;
+    }
+
+    .container .button-select-ck button {
+        padding: 8px 14px !important;
+        font-size: 14px !important;
+    }
+
+    /* Profile history table responsive */
+    .table-responsive {
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .table th,
+    .table td {
+        font-size: 13px !important;
+        padding: 10px 8px !important;
+    }
+}
+
+/* ==========================================================================
+   ULTRA-MINIMALIST FOOTER FOR LAPTOPS & DESKTOPS (Laptop trở lên)
+   ========================================================================== */
+@media screen and (min-width: 992px) {
+
+    /* Hide all complex links, partners and maps to deliver high-end luxury minimalism */
+    .row-footer .box-list {
+        display: none !important;
+    }
+
+    /* Centralize layout beautifully */
+    .row-footer {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 40px 20px 20px !important;
+        margin: 0 auto !important;
+        max-width: 800px !important;
+    }
+
+    .row-footer .col-30 {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        margin-left: 0 !important;
+    }
+
+    .row-footer .infor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .row-footer .infor img {
+        max-width: 170px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .row-footer .infor p {
+        font-size: 14.5px !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        max-width: 580px !important;
+        margin: 0 auto !important;
+        line-height: 1.5 !important;
+    }
+
+    /* hotline & email horizontal flex layout */
+    .row-footer .contact-footer {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        gap: 30px !important;
+        margin-top: 10px !important;
+        padding: 0 !important;
+    }
+
+    .row-footer .contact-footer li {
+        margin-bottom: 0 !important;
+        font-size: 14.5px !important;
+    }
+
+    .footer {
+        padding-top: 20px !important;
     }
 }

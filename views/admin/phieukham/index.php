@@ -22,15 +22,22 @@ if (isset($_POST['capnhat_trangthai'])) {
             $rCho = mysqli_fetch_assoc($demCho);
             echo $rCho['total'] ?? 0;
         ?></span>
+        <span class="badge bg-primary">Đã xác nhận: <?php 
+            $demDXN = $this->phieukham->demPKTheoTrangThai('da_xac_nhan');
+            $rDXN = mysqli_fetch_assoc($demDXN);
+            echo $rDXN['total'] ?? 0;
+        ?></span>
         <span class="badge bg-success">Đã khám: <?php 
             $demDK = $this->phieukham->demPKTheoTrangThai('da_kham');
             $rDK = mysqli_fetch_assoc($demDK);
             echo $rDK['total'] ?? 0;
         ?></span>
-        <span class="badge bg-danger">Quá hạn: <?php 
+        <span class="badge bg-danger">Hủy/Quá hạn: <?php 
             $demQH = $this->phieukham->demPKTheoTrangThai('qua_han');
             $rQH = mysqli_fetch_assoc($demQH);
-            echo $rQH['total'] ?? 0;
+            $demHuy = $this->phieukham->demPKTheoTrangThai('huy');
+            $rHuy = mysqli_fetch_assoc($demHuy);
+            echo ($rQH['total'] ?? 0) + ($rHuy['total'] ?? 0);
         ?></span>
     </div>
 
@@ -68,10 +75,17 @@ if (isset($_POST['capnhat_trangthai'])) {
                         <td>
                             <form method="POST" class="m-0">
                                 <input type="hidden" name="maphieu" value="<?php echo $row['maphieu']; ?>">
-                                <select name="trangthai" class="form-select form-select-sm <?php echo $trangthai == 'da_kham' ? 'border-success text-success' : ($trangthai == 'qua_han' ? 'border-danger text-danger' : 'border-warning text-warning'); ?> fw-bold" onchange="this.form.submit()" style="width:140px; cursor: pointer;">
+                                <select name="trangthai" class="form-select form-select-sm fw-bold <?php 
+                                    if($trangthai == 'da_kham') echo 'border-success text-success';
+                                    else if($trangthai == 'da_xac_nhan') echo 'border-primary text-primary';
+                                    else if($trangthai == 'qua_han' || $trangthai == 'huy') echo 'border-danger text-danger';
+                                    else echo 'border-warning text-warning'; 
+                                ?>" onchange="this.form.submit()" style="width:145px; cursor: pointer;">
                                     <option value="cho_xac_nhan" class="text-warning" <?php if($trangthai=='cho_xac_nhan') echo 'selected'; ?>>⏳ Chờ xác nhận</option>
+                                    <option value="da_xac_nhan" class="text-primary" <?php if($trangthai=='da_xac_nhan') echo 'selected'; ?>>📅 Đã xác nhận</option>
                                     <option value="da_kham" class="text-success" <?php if($trangthai=='da_kham') echo 'selected'; ?>>✅ Đã khám</option>
                                     <option value="qua_han" class="text-danger" <?php if($trangthai=='qua_han') echo 'selected'; ?>>❌ Quá hạn</option>
+                                    <option value="huy" class="text-danger" <?php if($trangthai=='huy') echo 'selected'; ?>>🚫 Đã hủy</option>
                                 </select>
                                 <input type="hidden" name="capnhat_trangthai" value="1">
                             </form>

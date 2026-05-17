@@ -2,7 +2,7 @@
 // API endpoint cho Chatbot
 header('Content-Type: application/json; charset=utf-8');
 
-require_once __DIR__ . '/../app/admin/controllers/ChatbotController.php';
+require_once __DIR__ . '/../../app/controllers/admin/ChatbotController.php';
 
 $cauHoi = isset($_POST['message']) ? trim($_POST['message']) : '';
 

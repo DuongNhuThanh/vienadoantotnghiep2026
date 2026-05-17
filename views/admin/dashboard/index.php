@@ -67,7 +67,7 @@ while ($row = mysqli_fetch_assoc($kqTopBS)) {
         <div class="col-md-2">
             <div class="stat-card success">
                 <div class="number"><?php echo $totalDaKham; ?></div>
-                <div class="label">✅ Đã khám</div>
+                <div class="label">✅ Đã xác nhận</div>
             </div>
         </div>
         <div class="col-md-2">

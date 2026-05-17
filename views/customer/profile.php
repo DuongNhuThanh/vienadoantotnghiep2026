@@ -48,8 +48,8 @@ if ($userData) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tài khoản - Bệnh viện A</title>
-    <link rel="stylesheet" href="../../assets/main.css">
-    <link rel="stylesheet" href="../../assets/chatbot.css">
+    <link rel="stylesheet" href="../../assets/main.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../../assets/chatbot.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../../assets/icon/themify-icons-font/themify-icons/themify-icons.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <style>
@@ -82,6 +82,7 @@ if ($userData) {
         </div>
         <div class="header-mid">
             <div class="logo"><a href="../../index.php"><img src="../../assets/img/logo.png" alt="Logo"></a></div>
+            <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')"><i class="ti-menu"></i></button>
             <div class="nav">
                 <li><i class="ti-home"></i><a href="../../index.php">Trang chủ</a></li>
                 <li><i class="ti-user"></i><a href="bacsi.php">Bác sĩ</a></li>

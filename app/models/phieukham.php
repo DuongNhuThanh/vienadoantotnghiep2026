@@ -57,11 +57,39 @@ class Phieukham
         $kq = mysqli_stmt_execute($stmt);
         return $kq;
     }
+    public function kiemTraTrungLich($ngaykham, $bacsi, $thoigian){
+        $query = "SELECT COUNT(*) as total FROM phieukham WHERE ngaykham = ? AND bacsi = ? AND thoigian = ? AND trangthai != 'huy'";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "sss", $ngaykham, $bacsi, $thoigian);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
+        $row = mysqli_fetch_assoc($kq);
+        return $row['total'] > 0; // Trả về true nếu đã có người đặt
+    }
+    public function layCacGioDaDat($ngaykham, $bacsi){
+        $query = "SELECT thoigian FROM phieukham WHERE ngaykham = ? AND bacsi = ? AND trangthai != 'huy'";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "ss", $ngaykham, $bacsi);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
+        return $kq;
+    }
     public function capNhatTrangThai($maphieu, $trangthai){
         $query = "UPDATE phieukham SET trangthai = ? WHERE maphieu = ?";
         $stmt = mysqli_prepare($this->conn, $query);
         mysqli_stmt_bind_param($stmt, "si", $trangthai, $maphieu);
         $kq = mysqli_stmt_execute($stmt);
+        return $kq;
+    }
+    public function layPKTheoMa($maphieu){
+        $query = "SELECT pk.*, ck.tenchuyenkhoa 
+                  FROM phieukham pk 
+                  LEFT JOIN chuyenkhoa ck ON pk.chuyenkhoa = ck.machuyenkhoa 
+                  WHERE pk.maphieu = ?";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "i", $maphieu);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
         return $kq;
     }
     public function demPK(){

@@ -65,3 +65,41 @@
     color: #2196F3;
     text-decoration: none;
 }
+
+@media screen and (max-width: 767px) {
+    .container {
+        margin-top: 25px;
+    }
+    .container .title h1 {
+        font-size: 22px;
+    }
+    .container .title h3 {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+    .container .grid_container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px;
+        margin-top: 25px;
+    }
+    .khoa_item {
+        padding: 10px;
+        border: 1px solid #f0f0f0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .khoa_item img {
+        height: 70px;
+        padding-bottom: 10px;
+    }
+    .khoa_item p {
+        font-size: 13.5px;
+        margin-bottom: 8px;
+    }
+    .khoa_item .booking-now {
+        margin-top: 8px;
+        padding-top: 8px;
+        font-size: 12.5px;
+    }
+}

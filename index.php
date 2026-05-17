@@ -35,13 +35,14 @@ if ($kqDV) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đặt lịch khám bệnh viện A Thái Nguyên</title>
+    <link rel="icon" href="./assets/img/logo-title-viena.png" type="image/png">
     <meta name="description" content="Hệ thống đặt lịch khám bệnh trực tuyến Bệnh viện A Thái Nguyên. Đặt khám nhanh chóng, tiện lợi.">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- AOS Library cho hiệu ứng scroll -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/main.css">
-    <link rel="stylesheet" href="./assets/chatbot.css">
+    <link rel="stylesheet" href="./assets/main.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="./assets/chatbot.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="./assets/icon/themify-icons-font/themify-icons/themify-icons.css">
 </head>
 
@@ -64,7 +65,7 @@ if ($kqDV) {
             </div>
             <div class="header-mid">
                 <div class="logo"><a href=""><img src="./assets/img/logo.png" alt="Logo Bệnh viện A"></a></div>
-
+                <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')"><i class="ti-menu"></i></button>
                 <div class="nav">
                     <li>
                         <i class="ti-home"></i>
@@ -96,11 +97,11 @@ if ($kqDV) {
                             } else {
                             ?>
                                 <li id="login">
-                                    <i class="ti-user"></i>
+                                    <!-- <i class="ti-user"></i> -->
                                     <a href="#" onclick="location.replace('login.php')">Đăng nhập</a>
                                 </li>
                                 <li id="register">
-                                    <i class="ti-user"></i>
+                                    <!-- <i class="ti-user"></i> -->
                                     <a href="#" onclick="location.replace('register.php')">Đăng kí</a>
                                 </li>
                             <?php } ?>
@@ -127,7 +128,7 @@ if ($kqDV) {
                 $i = 0;
                 if (isset($rowBS)) {
                     foreach ($rowBS as $bs) {
-                        if ($i >= 8) break; // Dừng vòng lặp sau khi đã hiển thị 6 bác sĩ
+                        if ($i >= 6) break; // Dừng vòng lặp sau khi đã hiển thị 6 bác sĩ
 
                         if ($bs['machuyenkhoa']) {
                             $maCKBS = $bs['machuyenkhoa'];
@@ -158,9 +159,11 @@ if ($kqDV) {
                                 <?php echo htmlspecialchars($TenCKBS['tenchuyenkhoa'] ?? ''); ?>
                             </div>
 
-                            <div class="booking-now">
-                                <h4>Đặt lịch ngay</h4>
-                                <div class="ti-arrow-right"></div>
+                            <div class="booking-now" style="border-top: 1px solid #eee; margin-top: 15px; padding-top: 15px;">
+                                <a href="./views/customer/chitiet_bacsi.php?id=<?php echo urlencode($bs['mabacsi']) ?>" style="text-decoration: none; font-weight: bold; font-size: 20px; color: #2196F3; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                    <span>Đặt lịch ngay</span>
+                                    <i class="ti-arrow-right" style="font-size: 18px;"></i>
+                                </a>
                             </div>
                         </div>
                 <?php
@@ -192,20 +195,14 @@ if ($kqDV) {
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Ngày khám <small>*</small></label>
-                                    <input type="date" name="ngaykham" min="<?php echo date('Y-m-d'); ?>" required>
+                                    <input type="date" name="ngaykham" id="ngaykham" min="<?php echo date('Y-m-d'); ?>" required>
                                 </div>
                             </div>
                             <div class="col-row-32">
                                 <div class="form-group">
                                     <label for="">Khung giờ <small>*</small></label>
-                                    <select name="khunggio" id="">
-                                        <option value="09:00">09:00</option>
-                                        <option value="10:00">10:00</option>
-                                        <option value="11:00">11:00</option>
-                                        <option value="13:00">13:00</option>
-                                        <option value="14:00">14:00</option>
-                                        <option value="15:00">15:00</option>
-                                        <option value="16:00">16:00</option>
+                                    <select name="khunggio" id="khunggio" required>
+                                        <option value="">-- Vui lòng chọn ngày và bác sĩ --</option>
                                     </select>
                                 </div>
                             </div>

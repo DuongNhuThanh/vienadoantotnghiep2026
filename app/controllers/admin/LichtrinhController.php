@@ -21,6 +21,16 @@ class LichtrinhController
         $kq = $this->lichtrinh->layLTTheoId($id);
         return $kq;
     }
+    public function NgayKhamCuaBacSi($mabacsi){
+        $kq = $this->lichtrinh->layNgayKhamCuaBacSi($mabacsi);
+        return $kq;
+    }
+    public function layCaLamViec($ngaykham, $bacsi){
+        return $this->lichtrinh->layCaLamViec($ngaykham, $bacsi);
+    }
+    public function layNgayGanNhatCuaBacSi($bacsi){
+        return $this->lichtrinh->layNgayGanNhatCuaBacSi($bacsi);
+    }
     public function themLT($mabacsi, $tenbacsi, $casang, $diadiem, $cachieu){
         $kq = $this->lichtrinh->themLT($mabacsi, $tenbacsi, $casang, $diadiem, $cachieu);
         return $kq;

@@ -40,19 +40,18 @@ body {
     flex-direction: column;
     position: fixed;
     height: 100vh;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
     z-index: 100;
 }
 
 .sidebar-logo {
     padding: 20px;
     text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-logo img {
-    max-width: 80%;
-    filter: brightness(0) invert(1);
+    max-width: 100%;
 }
 
 .sidebar-menu {
@@ -79,7 +78,8 @@ body {
     text-align: center;
 }
 
-.sidebar-menu a:hover, .sidebar-menu a.active {
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
     background-color: var(--sidebar-hover);
     color: var(--white);
     border-left: 4px solid var(--secondary-color);
@@ -88,7 +88,7 @@ body {
 
 .sidebar-footer {
     padding: 20px;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logout-btn {
@@ -113,7 +113,8 @@ body {
 /* Main Content */
 .admin-main-content {
     flex-grow: 1;
-    margin-left: 250px; /* Bù khoảng trống cho sidebar fixed */
+    margin-left: 250px;
+    /* Bù khoảng trống cho sidebar fixed */
     display: flex;
     flex-direction: column;
 }
@@ -125,7 +126,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0 30px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .admin-title {
@@ -171,13 +172,15 @@ body {
 }
 
 /* Form inputs */
-.form-select, .form-control {
+.form-select,
+.form-control {
     border-radius: 8px;
     border: 1px solid #cbd5e1;
     padding: 8px 12px;
 }
 
-.form-select:focus, .form-control:focus {
+.form-select:focus,
+.form-control:focus {
     border-color: var(--secondary-color);
     box-shadow: 0 0 0 0.25rem rgba(33, 150, 243, 0.25);
 }
@@ -185,6 +188,29 @@ body {
 .btn {
     border-radius: 8px;
     font-weight: 500;
+}
+
+/* Premium Styling for Table Action Buttons */
+.table td.text-center {
+    white-space: nowrap;
+    text-align: center;
+}
+
+.table td.text-center .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    vertical-align: middle;
+}
+
+.table td.text-center .btn i {
+    font-size: 14px;
 }
 
 /* Badges */

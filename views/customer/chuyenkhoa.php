@@ -17,7 +17,8 @@ if ($kqCK) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang chuyên khoa </title>
-    <link rel="stylesheet" href="../../assets/main.css">
+    <link rel="icon" href="../../assets/img/logo-title-viena.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/main.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../../assets/icon/themify-icons-font/themify-icons/themify-icons.css">
     <link rel="stylesheet" href="../../assets/chuyenkhoa.css?v=<?php echo time(); ?>">
 </head>
@@ -40,7 +41,7 @@ if ($kqCK) {
         </div>
         <div class="header-mid">
             <div class="logo"><a href=""><img src="../../assets/img/logo.png" alt=""></a></div>
-
+            <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')"><i class="ti-menu"></i></button>
             <div class="nav">
                 <li>
                     <i class="ti-home"></i>
@@ -79,9 +80,9 @@ if ($kqCK) {
         </div>
     </div>
     <div class="container">
-        <div class="title">
-            <h1>Đa dạng chuyên khoa khám</h1>
-            <h3>Đặt khám dễ dàng và tiện lợi hơn với đầy đủ các chuyên khoa</h3>
+        <div class="title" style="margin-bottom: 40px;">
+            <h1 style="color: #2196F3; font-weight: bold;">Đa dạng chuyên khoa khám</h1>
+            <h3 style="color: #666;">Đặt khám dễ dàng và tiện lợi hơn với đầy đủ các chuyên khoa</h3>
         </div>
         <div class="grid_container">
             <?php foreach ($rowCK as $ck) { ?>

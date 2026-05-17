@@ -24,9 +24,10 @@ if ($kqCK) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang chuyên khoa </title>
-    <link rel="stylesheet" href="../../assets/main.css">
+    <link rel="icon" href="../../assets/img/logo-title-viena.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/main.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../../assets/icon/themify-icons-font/themify-icons/themify-icons.css">
-    <link rel="stylesheet" href="../../assets/bacsi.css">
+    <link rel="stylesheet" href="../../assets/bacsi.css?v=<?php echo time(); ?>">
     <script src="../../assets/javascript/main_js.js" defer></script>
 </head>
 
@@ -48,7 +49,7 @@ if ($kqCK) {
         </div>
         <div class="header-mid">
             <div class="logo"><a href=""><img src="../../assets/img/logo.png" alt=""></a></div>
-
+            <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')"><i class="ti-menu"></i></button>
             <div class="nav">
                 <li>
                     <i class="ti-home"></i>
@@ -87,9 +88,9 @@ if ($kqCK) {
         </div>
     </div>
     <div class="container">
-        <div class="title">
-            <h1>Trang thông tin bác sĩ</h1>
-            <h3>Thăm khám cùng các Bác sĩ đầu ngành với trình độ cao và nhiều năm khám, chữa bệnh</h3>
+        <div class="title" style="margin-bottom: 40px;">
+            <h1 style="color: #2196F3; font-weight: bold;">Trang thông tin bác sĩ</h1>
+            <h3 style="color: #666;">Thăm khám cùng các Bác sĩ đầu ngành với trình độ cao và nhiều năm khám, chữa bệnh</h3>
         </div>
         <!-- Nút mở popup -->
         <div class="button"><button id="button-select-ck">Tìm theo chuyên khoa</button></div>
@@ -152,7 +153,7 @@ if ($kqCK) {
                             <?php echo htmlspecialchars($TenCKBS['tenchuyenkhoa']); ?>
                         </div>
                         <div class="booking-now">
-                            <h4><a href="#" onclick="location.replace('')">Đặt lịch ngay</a></h4>
+                            <h4><a href="chitiet_bacsi.php?id=<?php echo urlencode($bs['mabacsi']) ?>">Xem chi tiết & Đặt lịch</a></h4>
                             <div class="ti-arrow-right"></div>
                         </div>
                     </div>

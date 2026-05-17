@@ -221,5 +221,156 @@ class Chatbot
         }
         return false;
     }
+
+    // ==========================================
+    // CÁC PHƯƠNG THỨC GIAO TIẾP CSDL (MVC MODEL LAYER)
+    // ==========================================
+
+    // Đảm bảo bảng chatbot_faq luôn tồn tại tự động và đúng định dạng mã hóa UTF-8
+    public function createTableIfNotExist()
+    {
+        mysqli_set_charset($this->conn, "utf8mb4");
+        $sql = "CREATE TABLE IF NOT EXISTS chatbot_faq (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            tu_khoa TEXT NOT NULL,
+            cau_hoi TEXT NULL,
+            tra_loi TEXT NOT NULL,
+            loai VARCHAR(50) DEFAULT 'default',
+            ma_lien_ket VARCHAR(100) NULL,
+            ngaytao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+        mysqli_query($this->conn, $sql);
+        
+        // Cưỡng bức chuyển đổi bảng sang utf8mb4 để sửa lỗi tiếng Việt bể font (Mojibake) do cấu hình CSDL phpMyAdmin cũ
+        mysqli_query($this->conn, "ALTER TABLE chatbot_faq CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    }
+
+    // Lấy danh sách câu hỏi huấn luyện
+    public function layDanhSachFAQ()
+    {
+        $sql = "SELECT * FROM chatbot_faq ORDER BY id DESC";
+        return mysqli_query($this->conn, $sql);
+    }
+
+    // Thêm câu hỏi huấn luyện mới
+    public function themFAQ($tuKhoa, $cauHoi, $traLoi, $loai)
+    {
+        $tuKhoa = mysqli_real_escape_string($this->conn, $tuKhoa);
+        $cauHoi = mysqli_real_escape_string($this->conn, $cauHoi);
+        $traLoi = mysqli_real_escape_string($this->conn, $traLoi);
+        $loai = mysqli_real_escape_string($this->conn, $loai);
+
+        $sql = "INSERT INTO chatbot_faq (tu_khoa, cau_hoi, tra_loi, loai) VALUES ('$tuKhoa', '$cauHoi', '$traLoi', '$loai')";
+        return mysqli_query($this->conn, $sql);
+    }
+
+    // Cập nhật câu hỏi huấn luyện
+    public function suaFAQ($id, $tuKhoa, $cauHoi, $traLoi, $loai)
+    {
+        $id = (int)$id;
+        $tuKhoa = mysqli_real_escape_string($this->conn, $tuKhoa);
+        $cauHoi = mysqli_real_escape_string($this->conn, $cauHoi);
+        $traLoi = mysqli_real_escape_string($this->conn, $traLoi);
+        $loai = mysqli_real_escape_string($this->conn, $loai);
+
+        $sql = "UPDATE chatbot_faq SET tu_khoa = '$tuKhoa', cau_hoi = '$cauHoi', tra_loi = '$traLoi', loai = '$loai' WHERE id = $id";
+        return mysqli_query($this->conn, $sql);
+    }
+
+    // Xóa câu hỏi huấn luyện
+    public function xoaFAQ($id)
+    {
+        $id = (int)$id;
+        $sql = "DELETE FROM chatbot_faq WHERE id = $id";
+        return mysqli_query($this->conn, $sql);
+    }
+
+    // Tự động gieo hạt dữ liệu huấn luyện mặc định (Medical & Hospital FAQs)
+    public function seedDefaultDataset()
+    {
+        // Đảm bảo kết nối luôn đạt chuẩn UTF-8
+        mysqli_set_charset($this->conn, "utf8mb4");
+
+        // DROP và RECREATE bảng sạch sẽ để dọn dẹp triệt để các cấu trúc cột Latin1/swedish cũ lỗi thời gây bể font từ file import SQL cũ
+        mysqli_query($this->conn, "DROP TABLE IF EXISTS chatbot_faq");
+        
+        $createSql = "CREATE TABLE chatbot_faq (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            tu_khoa TEXT NOT NULL,
+            cau_hoi TEXT NULL,
+            tra_loi TEXT NOT NULL,
+            loai VARCHAR(50) DEFAULT 'default',
+            ma_lien_ket VARCHAR(100) NULL,
+            ngaytao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+        mysqli_query($this->conn, $createSql);
+
+        $dataset = [
+            [
+                'tu_khoa' => 'địa chỉ, dia chi, ở đâu, o dau, vị trí, vi tri, bản đồ, ban do, đường đi, duong di, benh vien o dau',
+                'tra_loi' => '🏥 **Bệnh viện Đa khoa Viện A Thái Nguyên** hân hạnh phục vụ quý khách tại:\n📍 *Địa chỉ:* Đường Quang Trung, Phường Thịnh Đán, Thành phố Thái Nguyên.\n📞 *Đường dây nóng hỗ trợ 24/7:* 0208.3846112\n🗺️ *Bản đồ định vị:* Quý khách có thể xem Bản đồ tương tác trực tuyến Google Map tại khu vực đối tác ở chân trang (Footer) của hệ thống.',
+                'loai' => 'lienhe'
+            ],
+            [
+                'tu_khoa' => 'đặt lịch, dat lich, hẹn khám, hen kham, cách đặt, cach dat, làm sao để đặt, dang ky kham, đăng ký khám, huong dan dat lich',
+                'tra_loi' => '📅 **Hướng dẫn đặt lịch khám nhanh trực tuyến:\n1️⃣ Truy cập mục **\"Đặt lịch khám\"** tại trang chủ hoặc nhấn trực tiếp nút đặt lịch.\n2️⃣ Lựa chọn **Chuyên khoa**, **Bác sĩ**, và **Ngày giờ mong muốn** khám bệnh.\n3️⃣ Nhập chính xác thông tin cá nhân và số điện thoại liên hệ.\n4️⃣ Nhấn **Xác nhận đặt lịch**.\n✉️ Hệ thống sẽ ngay lập tức xử lý và gửi tin nhắn xác nhận lịch hẹn (SMS & Zalo ZNS) tới điện thoại của bạn!',
+                'loai' => 'huongdan'
+            ],
+            [
+                'tu_khoa' => 'giờ làm việc, gio lam viec, thời gian, thoi gian, mở cửa, mo cua, chủ nhật, chu nhat, thứ 7, thu 7, lich lam viec',
+                'tra_loi' => '⏰ **Thời gian đón tiếp & khám bệnh của Bệnh viện A:\n- *Các ngày trong tuần (Thứ 2 - Thứ 6):* Sáng từ 07:00 đến 11:30 | Chiều từ 13:30 đến 17:00.\n- *Cuối tuần (Thứ 7 & Chủ Nhật):* Khám theo yêu cầu tự nguyện và trực cấp cứu 24/7.\n🚨 Khoa Cấp cứu tiếp nhận bệnh nhân 24/24 giờ kể cả các ngày Lễ, Tết.',
+                'loai' => 'lichlamviec'
+            ],
+            [
+                'tu_khoa' => 'bảo hiểm y tế, bao hiem y te, bhyt, đúng tuyến, dung tuyen, có nhận bhyt, thanh toan bhyt',
+                'tra_loi' => '💳 **Chính sách Bảo hiểm Y tế (BHYT) tại Bệnh viện A:\n- Bệnh viện áp dụng thanh toán bảo hiểm y tế đúng tuyến và thông tuyến theo đúng quy định hiện hành của Bộ Y tế.\n- Quý khách vui lòng mang theo thẻ BHYT giấy hoặc xuất trình ứng dụng VSSID (BHXH số) kèm Căn cước công dân gắn chíp để làm thủ tục nhanh chóng tại quầy đón tiếp.',
+                'loai' => 'baohiem'
+            ],
+            [
+                'tu_khoa' => 'đau đầu, dau dau, chóng mặt, chong mat, nhức đầu, nhuc dau, dau nua dau',
+                'tra_loi' => '🧠 Triệu chứng **đau đầu, chóng mặt, nhức nửa đầu** có thể xuất phát từ căng thẳng, thiếu máu não, rối loạn tiền đình hoặc bệnh lý huyết áp.\n👉 Bạn nên đăng ký đặt lịch khám tại **Khoa Nội thần kinh** hoặc **Khoa Nội tổng quát** của bệnh viện để được các chuyên gia đo lưu huyết não, kiểm tra huyết áp và đưa ra phác đồ điều trị an toàn.',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'đau dạ dày, dau da day, đau bụng, dau bung, đầy hơi, day hoi, trào ngược, trao nguoc, dạ dày, da day, viem loet da day',
+                'tra_loi' => '🤢 Các dấu hiệu **đau bụng, đau thượng vị, trào ngược dạ dày, đầy hơi** cảnh báo viêm loét dạ dày - tá tràng hoặc trào ngược thực quản.\n👉 Bạn nên đặt lịch khám tại **Khoa Nội tiêu hóa** để bác sĩ thực hiện nội soi dạ dày không đau (nội soi gây mê) và tư vấn chế độ dinh dưỡng phù hợp nhất.',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'đau ngực, dau nguc, khó thở, kho tho, tim đập nhanh, tim dap nhanh, đau tim, dau tim, hoi hop',
+                'tra_loi' => '🫀 **CẢNH BÁO NGUY HIỂM:** Triệu chứng **đau ngực, khó thở, tức ngực, tim đập nhanh** liên quan trực tiếp đến hệ tim mạch hoặc hô hấp cấp tính.\n👉 Bạn cần ưu tiên đặt lịch khám ngay tại **Khoa Tim mạch**.\n🚨 *Lưu ý đặc biệt:* Nếu xuất hiện cơn đau thắt ngực dữ dội kéo dài lan ra vai hoặc cánh tay, hãy di chuyển ngay đến khoa Cấp cứu gần nhất để được xử lý kịp thời!',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'đau xương khớp, dau xuong khop, đau lưng, dau lung, mỏi gối, moi goi, khớp, khop, thoai hoa khop',
+                'tra_loi' => '🦴 Triệu chứng **đau mỏi khớp, đau lưng, mỏi gối** thường gặp ở người cao tuổi hoặc dân văn phòng do thoái hóa khớp, thoát vị đĩa đệm, viêm khớp dạng thấp.\n👉 Bạn nên đặt lịch khám tại **Khoa Cơ xương khớp** để được thực hiện chụp phim X-Quang kỹ thuật số, siêu âm khớp chẩn đoán chính xác.',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'ho, sốt, sot, viêm họng, viem hong, rát họng, rat hong, chảy nước mũi, chay nuoc mui, viem phe quan',
+                'tra_loi' => '🌡️ Triệu chứng **ho kéo dài, sốt cao, viêm họng, rát họng, chảy nước mũi** là dấu hiệu điển hình của nhiễm trùng đường hô hấp hoặc cúm.\n👉 Bạn nên đăng ký khám tại **Khoa Tai Mũi Họng** hoặc **Khoa Nội hô hấp** để được nội soi tai mũi họng và kê đơn thuốc điều trị dứt điểm.',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'trẻ em, tre em, bé, be, ho sốt trẻ em, nhi khoa, trẻ nhỏ, tre nho, be sot',
+                'tra_loi' => '👶 Các bé có biểu hiện ho sốt, quấy khóc, lười ăn, tiêu chảy hoặc các bệnh lý nhi khoa phổ biến.\n👉 Bố mẹ hãy đặt lịch khám tại **Khoa Nhi** của Bệnh viện A để các bác sĩ chuyên khoa nhi giàu kinh nghiệm, yêu trẻ trực tiếp thăm khám và tư vấn liệu trình chăm sóc tốt nhất.',
+                'loai' => 'suckhoe'
+            ],
+            [
+                'tu_khoa' => 'thai sản, thai san, sinh con, đẻ, khám thai, kham thai, phụ sản, phu san, có bầu, co bau, thai nghén',
+                'tra_loi' => '🤰 **Khoa Phụ sản Bệnh viện A** tự hào là điểm tựa hạnh phúc cho mẹ và bé:\n- Cung cấp dịch vụ quản lý thai sản toàn diện, siêu âm 4D thế hệ mới dựng hình bé sắc nét.\n- Dịch vụ sinh con trọn gói an toàn, phòng lưu trú gia đình tiện nghi chuẩn khách sạn.\n👉 Hãy đặt lịch khám tại **Khoa Phụ sản** để nhận tư vấn thai kỳ trọn vẹn.',
+                'loai' => 'suckhoe'
+            ]
+        ];
+
+        foreach ($dataset as $item) {
+            $tuKhoa = mysqli_real_escape_string($this->conn, $item['tu_khoa']);
+            $traLoi = mysqli_real_escape_string($this->conn, $item['tra_loi']);
+            $loai = mysqli_real_escape_string($this->conn, $item['loai']);
+            mysqli_query($this->conn, "INSERT INTO chatbot_faq (tu_khoa, tra_loi, loai) VALUES ('$tuKhoa', '$traLoi', '$loai')");
+        }
+
+        return true;
+    }
 }
 ?>

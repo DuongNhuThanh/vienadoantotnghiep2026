@@ -23,9 +23,10 @@ if ($kqCK) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang dịch vụ </title>
-    <link rel="stylesheet" href="../../assets/main.css">
+    <link rel="icon" href="../../assets/img/logo-title-viena.png" type="image/png">
+    <link rel="stylesheet" href="../../assets/main.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="../../assets/icon/themify-icons-font/themify-icons/themify-icons.css">
-    <link rel="stylesheet" href="../../assets/dichvu_a.css">
+    <link rel="stylesheet" href="../../assets/dichvu.css?v=<?php echo time(); ?>">
 </head>
 
 <body>
@@ -45,8 +46,8 @@ if ($kqCK) {
             </div>
         </div>
         <div class="header-mid">
-            <div class="logo"><a href=""><img src="../../assets/img/logo.png" alt=""></a></div>
-
+            <div class="logo"><a href="../../index.php"><img src="../../assets/img/logo.png" alt="Logo"></a></div>
+            <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('active')"><i class="ti-menu"></i></button>
             <div class="nav">
                 <li>
                     <i class="ti-home"></i>
@@ -85,39 +86,62 @@ if ($kqCK) {
         </div>
     </div>
     <div class="container">
-        <div class="title">
-            <h1>Đa dạng dịch vụ</h1>
-            <h3>Phục vụ các dịch vụ khám chữa bệnh tiên tiến, tận tình</h3>
+        <div class="title" style="margin-bottom: 40px;">
+            <h1 style="color: #2196F3; font-weight: bold;">Bảng Giá Dịch Vụ Khám Chữa Bệnh</h1>
+            <h3 style="color: #666;">Minh bạch, rõ ràng, chi phí hợp lý cho mọi khách hàng</h3>
         </div>
-        <div class="grid_container_dv">
-            <?php foreach ($rowDV as $dv) { ?>
-                    <?php if ($dv['machuyenkhoa']) { //lấy mã chuyên khoa của từng đối tượng bác sĩ để lấy ra chuyên khoa tương ứng
-                        $maCKDV = $dv['machuyenkhoa'];
-                        $kqCKDV = $dichvu->DSDVTheoChuyenKhoa($maCKDV);
-                        $TenCKDV = mysqli_fetch_assoc($kqCKDV);
-                    } ?>
+        
+        <div class="services-wrapper" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <?php 
+            // Nhóm các dịch vụ theo chuyên khoa trước để dễ bề hiển thị
+            $dvByCK = [];
+            foreach ($rowDV as $dv) {
+                $dvByCK[$dv['machuyenkhoa']][] = $dv;
+            }
 
-                    <div class="box-dv">
-                        <div class="ten-dv">
-                            <?php echo htmlspecialchars($dv['tendichvu']); ?>
-                        </div>
+            foreach ($rowCK as $ck) { 
+                $maCK = $ck['machuyenkhoa'];
+                // Nếu chuyên khoa này không có dịch vụ nào thì bỏ qua
+                if (!isset($dvByCK[$maCK])) continue; 
+                
+                $services = $dvByCK[$maCK];
+            ?>
+            <div class="ck-section" style="margin-bottom: 40px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden;">
+                
+                <!-- Tiêu đề chuyên khoa -->
+                <div class="ck-header" style="background: #e3f2fd; padding: 15px 25px; border-left: 5px solid #2196F3; display: flex; align-items: center;">
+                    <i class="ti-heart-broken" style="font-size: 24px; color: #1565c0; margin-right: 15px;"></i>
+                    <h2 style="margin: 0; color: #1565c0; font-size: 22px;">Khoa <?php echo htmlspecialchars($ck['tenchuyenkhoa']); ?></h2>
+                </div>
+                
+                <!-- Danh sách dịch vụ thuộc chuyên khoa -->
+                <div class="grid_container_dv" style="padding: 25px; margin-top: 0; gap: 25px;">
+                    <?php foreach ($services as $dv) { ?>
+                        <div class="box-dv" style="border: 1px solid #e0e0e0; background: #fafafa; position: relative;">
+                            <div class="ten-dv" style="color: #333; font-size: 18px; text-transform: uppercase;">
+                                <?php echo htmlspecialchars($dv['tendichvu']); ?>
+                            </div>
 
-                        <div class="mota">
-                            <?php echo htmlspecialchars($dv['mota']); ?>
-                        </div>
+                            <div class="mota" style="font-size: 14px; min-height: 40px; line-height: 1.5;">
+                                <?php echo htmlspecialchars($dv['mota']); ?>
+                            </div>
 
-                        <div class="chiphi">
-                            <?php echo htmlspecialchars($dv['chiphi']); ?>
+                            <div class="chiphi" style="color: #e53935; font-size: 20px; font-weight: bold; margin-top: 15px;">
+                                <?php echo is_numeric($dv['chiphi']) ? number_format($dv['chiphi'], 0, ',', '.') . ' VNĐ' : htmlspecialchars($dv['chiphi']); ?>
+                            </div>
+                            
+                            <div class="booking-now" style="border-top: 1px dashed #ccc; align-items: center;">
+                                <h4 style="margin: 0;">
+                                    <a href="../../index.php?booking_ck=<?php echo urlencode($dv['machuyenkhoa']); ?>&booking_dv=<?php echo urlencode($dv['tendichvu']); ?>#booking" style="font-size: 15px; font-weight: bold; text-transform: uppercase; color: #2196F3; display: flex; align-items: center; gap: 8px;">
+                                        Đặt lịch ngay <i class="ti-arrow-right"></i>
+                                    </a>
+                                </h4>
+                            </div>
                         </div>
-                        <div class="chyenkhoa-dv">
-                            <?php echo htmlspecialchars($TenCKDV['tendichvu']); ?>
-                        </div>
-                        <div class="booking-now">
-                            <h4><a href="../../index.php?booking_ck=<?php echo urlencode($dv['machuyenkhoa']); ?>&booking_dv=<?php echo urlencode($dv['tendichvu']); ?>#booking">Đặt lịch ngay</a></h4>
-                            <div class="ti-arrow-right"></div>
-                        </div>
-                    </div>
-                <?php }; ?>
+                    <?php } ?>
+                </div>
+            </div>
+            <?php } ?>
         </div>
     </div>
     <div id="foot" class="footer">

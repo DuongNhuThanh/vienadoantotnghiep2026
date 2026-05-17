@@ -18,6 +18,30 @@ class Lichtrinh
         $kq = mysqli_query($this->conn, $query);
         return $kq;
     }
+    public function layNgayKhamCuaBacSi($mabacsi){
+        $query = "SELECT DATE(casang) as ngay FROM lichtrinh WHERE mabacsi = ? AND casang >= CURDATE() GROUP BY DATE(casang) ORDER BY casang ASC";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "s", $mabacsi);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
+        return $kq;
+    }
+    public function layCaLamViec($ngaykham, $bacsi){
+        $query = "SELECT TIME(casang) as start_sang, TIME(cachieu) as start_chieu FROM lichtrinh WHERE DATE(casang) = ? AND (tenbacsi = ? OR mabacsi = ?) LIMIT 1";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "sss", $ngaykham, $bacsi, $bacsi);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
+        return $kq;
+    }
+    public function layNgayGanNhatCuaBacSi($bacsi){
+        $query = "SELECT DATE(casang) as ngay FROM lichtrinh WHERE (tenbacsi = ? OR mabacsi = ?) AND casang >= CURDATE() ORDER BY casang ASC LIMIT 1";
+        $stmt = mysqli_prepare($this->conn, $query);
+        mysqli_stmt_bind_param($stmt, "ss", $bacsi, $bacsi);
+        mysqli_stmt_execute($stmt);
+        $kq = mysqli_stmt_get_result($stmt);
+        return $kq;
+    }
     public function layLTTheoId($id){
         $query = "SELECT * FROM lichtrinh WHERE id = ?";
         $stmt = mysqli_prepare($this->conn, $query);
